@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation | RecipeAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #030712; 
+            background-image: 
+                radial-gradient(at 0% 100%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        .glass { 
+            background: rgba(17, 24, 39, 0.7); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .code-font { font-family: 'Fira Code', monospace; }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .endpoint-badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-2xl tracking-tight">
+            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-1.5 rounded-xl">
+                <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">RecipeAI</span>
+        </a>
+        <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+            <a href="library.html" class="hover:text-white transition">Library</a>
+            <a href="premium.html" class="hover:text-white transition">Premium</a>
+            <a href="api.html" class="text-white">API</a>
+        </div>
+        <button class="px-6 py-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-full text-sm font-medium transition">
+            Dashboard
+        </button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto pt-12 px-6 pb-20">
+        <div class="mb-16">
+            <h1 class="text-5xl font-extrabold mb-4 tracking-tight">Developer <span class="gradient-text">API</span></h1>
+            <p class="text-slate-400 text-lg max-w-2xl font-light">
+                Integrate our flavor chemistry engine into your own applications. 
+                Generate recipes, analyze nutrition, and predict food trends programmatically.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="space-y-4">
+                <div class="glass rounded-3xl p-6">
+                    <h3 class="text-xs font-black text-indigo-400 uppercase tracking-widest mb-6">Authentication</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-center gap-3 text-slate-300 hover:text-white cursor-pointer transition">
+                            <i data-lucide="key" class="w-4 h-4"></i> API Keys
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300 hover:text-white cursor-pointer transition">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> OAuth2 Flow
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300 hover:text-white cursor-pointer transition">
+                            <i data-lucide="activity" class="w-4 h-4"></i> Rate Limits
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-6 border-indigo-500/20">
+                    <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest mb-4">SDKs</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-xs border border-white/5">Node.js</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-xs border border-white/5">Python</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-xs border border-white/5">Go</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-8">
+                <div class="glass rounded-[32px] overflow-hidden">
+                    <div class="p-8 border-b border-white/5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="endpoint-badge px-3 py-1 rounded-md text-xs font-bold uppercase">Post</span>
+                            <code class="text-indigo-300 code-font text-sm">/v1/recipes/generate</code>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">Generate Recipe</h2>
+                        <p class="text-slate-400 text-sm">Create a complete recipe based on a list of ingredients and dietary constraints.</p>
+                    </div>
+                    
+                    <div class="bg-black/40 p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Example Request</span>
+                            <button class="text-slate-400 hover:text-white transition text-xs flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copy
+                            </button>
+                        </div>
+                        <pre class="code-font text-sm text-indigo-200 leading-relaxed overflow-x-auto">
+{
+  "ingredients": ["salmon", "lemon", "thyme"],
+  "preferences": {
+    "diet": "keto",
+    "servings": 2,
+    "difficulty": "medium"
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="glass rounded-[32px] p-8">
+                    <h3 class="font-bold mb-6 flex items-center gap-2">
+                        <i data-lucide="file-json" class="text-amber-400"></i> Response Schema
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b border-white/5">
+                            <div>
+                                <code class="text-sm text-purple-400">recipe_id</code>
+                                <p class="text-xs text-slate-500">string (UUID)</p>
+                            </div>
+                            <span class="text-[10px] text-slate-600">REQUIRED</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-white/5">
+                            <div>
+                                <code class="text-sm text-purple-400">instructions</code>
+                                <p class="text-xs text-slate-500">array of strings</p>
+                            </div>
+                            <span class="text-[10px] text-slate-600">REQUIRED</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <div>
+                                <code class="text-sm text-purple-400">nutrients</code>
+                                <p class="text-xs text-slate-500">object (cal, fat, protein)</p>
+                            </div>
+                            <span class="text-[10px] text-slate-600">OPTIONAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

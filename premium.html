@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium | RecipeAI Ultra Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #030712; 
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(280,40%,20%,0.3) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        .glass { 
+            background: rgba(17, 24, 39, 0.7); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+        }
+        .premium-glow {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            transition: all 0.3s ease;
+        }
+        .gradient-btn:hover {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+            transform: translateY(-2px);
+        }
+        .check-icon { color: #6366f1; }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 font-bold text-2xl tracking-tight">
+            <div class="gradient-btn p-1.5 rounded-xl">
+                <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">RecipeAI</span>
+        </div>
+        <a href="index.html" class="text-sm font-medium text-slate-400 hover:text-white transition">← Back to Dashboard</a>
+    </nav>
+
+    <main class="max-w-6xl mx-auto pt-10 px-6 pb-20">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tighter">Choose your <span class="text-indigo-400">Chef Level</span></h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Unlock flavor chemistry, unlimited generations, and professional kitchen management tools.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            
+            <div class="glass p-8 rounded-[32px] flex flex-col">
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-2">Home Cook</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black">$0</span>
+                        <span class="text-slate-500 text-sm">/forever</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> 5 Recipes per day</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> Standard AI Model</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> Basic Pantry Search</li>
+                </ul>
+                <button class="w-full py-4 rounded-2xl bg-white/5 border border-white/10 font-bold hover:bg-white/10 transition">Current Plan</button>
+            </div>
+
+            <div class="glass premium-glow p-8 rounded-[32px] flex flex-col relative scale-105 border-indigo-500/50">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-500 text-[10px] font-black px-4 py-1 rounded-full tracking-widest uppercase">Most Popular</div>
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-2">Executive Chef</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black">$12</span>
+                        <span class="text-slate-500 text-sm">/month</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-center gap-3 text-sm text-slate-100"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Unlimited Generations</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-100"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> GPT-4 Turbo Access</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-100"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Nutrition Breakdown</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-100"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> PDF Recipe Export</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-100"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> No Ads</li>
+                </ul>
+                <button class="gradient-btn w-full py-4 rounded-2xl font-bold shadow-lg shadow-indigo-500/20">Upgrade to Pro</button>
+            </div>
+
+            <div class="glass p-8 rounded-[32px] flex flex-col">
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-2">Restaurant</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-4xl font-black">$49</span>
+                        <span class="text-slate-500 text-sm">/month</span>
+                    </div>
+                </div>
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> Everything in Pro</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> Team Collaboration</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> Custom Branding</li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 check-icon"></i> API Access</li>
+                </ul>
+                <button class="w-full py-4 rounded-2xl bg-white/5 border border-white/10 font-bold hover:bg-white/10 transition">Contact Sales</button>
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto glass rounded-[40px] p-10">
+            <h3 class="text-2xl font-bold mb-8 text-center">Secure Payment</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Select Method</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="flex flex-col items-center justify-center p-4 rounded-2xl bg-black/40 border border-indigo-500/50 transition">
+                            <i data-lucide="credit-card" class="mb-2"></i>
+                            <span class="text-xs">Card</span>
+                        </button>
+                        <button class="flex flex-col items-center justify-center p-4 rounded-2xl bg-black/20 border border-white/5 hover:border-white/20 transition">
+                            <i data-lucide="wallet" class="mb-2"></i>
+                            <span class="text-xs">PayPal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Card Number</label>
+                        <input type="text" placeholder="**** **** **** 4421" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Expiry</label>
+                            <input type="text" placeholder="MM/YY" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">CVC</label>
+                            <input type="text" placeholder="***" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-8 border-t border-white/5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <i data-lucide="shield-check" class="text-emerald-500 w-8 h-8"></i>
+                    <div>
+                        <p class="text-sm font-bold">Encrypted Transaction</p>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Secured by Stripe & 256-bit SSL</p>
+                    </div>
+                </div>
+                <button class="gradient-btn px-10 py-4 rounded-2xl font-bold">Pay $12.00</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
